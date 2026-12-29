@@ -1,0 +1,133 @@
+{
+  "systemId": "666-DISTRIBUTION-INTELLIGENCE",
+  "sourceCommit": "0d66e82c5043544d47728349acfe236dd991914a",
+  "sourceTree": "5accbab146deb2c70890dbf20b7b63ee85788775",
+  "scope": "OFFLINE_TESTED_LINUX_CANDIDATE",
+  "runtime": "Node 24.24.0",
+  "baselineTests": {
+    "pass": 8,
+    "fail": 0
+  },
+  "candidateTests": {
+    "pass": 17,
+    "fail": 0
+  },
+  "freeze": {
+    "systemId": "666-DISTRIBUTION-INTELLIGENCE",
+    "version": "0.2.0-candidate",
+    "freezeId": "freeze-c81b6742-1ad0-4e9d-bc19-49cbe1a22c71",
+    "createdAt": "2026-12-29T05:51:33.152Z",
+    "status": "LOCAL_TESTED_FREEZE",
+    "test": {
+      "exitCode": 0,
+      "stdoutSha256": "b283f4d870d8c3a4157ba3a081767cc364108a17921747892fadf6a9fb6e4920",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "command": "node --test tests/system.test.mjs tests/form.test.mjs"
+    },
+    "files": [
+      {
+        "path": ".gitignore",
+        "bytes": 100,
+        "sha256": "d50757de6479bc405bcfddcbe6607d30c2507ca22030801168a4eddb3b3bea59"
+      },
+      {
+        "path": "README.md",
+        "bytes": 3754,
+        "sha256": "e21ba6c7f825abc97c7172860f656894e145cb4ce23b488ea222175284c13a93"
+      },
+      {
+        "path": "SYSTEM.json",
+        "bytes": 827,
+        "sha256": "85afb32c4ee37a414342fedda92c9c03628702711fa2924a21ec1fde180384bf"
+      },
+      {
+        "path": "docs/ACCEPTANCE.md",
+        "bytes": 2686,
+        "sha256": "3ce2ed5b0674768a70937c8fc80069e631e8d9d416e91c200591ceffdf92ca71"
+      },
+      {
+        "path": "docs/ARCHITECTURE.md",
+        "bytes": 1921,
+        "sha256": "1721bf3d0928aa4cab5efba54edd31c56be3b8c7f2fd062cc0cd7957a5c80a9e"
+      },
+      {
+        "path": "docs/DISTROKID_FORM_EVIDENCE_R02.md",
+        "bytes": 3296,
+        "sha256": "05ea88a676bcf5b3ddfb0a1723578be2820a04e2a910d2ac0db07208e8fa2dc4"
+      },
+      {
+        "path": "docs/EVIDENCE.md",
+        "bytes": 1413,
+        "sha256": "d54c855dcf16c8567b52675fec353214d5ebed006d54f5aa5920a968b07b6ad5"
+      },
+      {
+        "path": "examples/release.example.json",
+        "bytes": 557,
+        "sha256": "dbfc99fb9049a466cab74c662d69c8b598024b9b15e624a9286ad3cac8c5df08"
+      },
+      {
+        "path": "package.json",
+        "bytes": 327,
+        "sha256": "63a9c86bf353e926274cc2fb724d1d33633762b0fa7941bbbdbe29bfffab4933"
+      },
+      {
+        "path": "src/cli.mjs",
+        "bytes": 2667,
+        "sha256": "29aa222e05098debc6f3bea429b91956ab6d924e577414cf5441bd1a9f961117"
+      },
+      {
+        "path": "src/distrokid-form.mjs",
+        "bytes": 12348,
+        "sha256": "b6bdc4d2d45590045f03c88e8776149fbea9f4d570440e294f36d395ac7d3f9e"
+      },
+      {
+        "path": "src/form-io.mjs",
+        "bytes": 1840,
+        "sha256": "fd1ed5413f9bd54f9335145fbedb9c92528b5ab52712832ce568bd178944e16c"
+      },
+      {
+        "path": "src/lifecycle.mjs",
+        "bytes": 10323,
+        "sha256": "b14b85c56439c538b73bec07089e5ffedafdee59cae72c61fab3d6f8c49a8969"
+      },
+      {
+        "path": "src/mcp.mjs",
+        "bytes": 4080,
+        "sha256": "8f2ac6ad0be497c5574ce68d23c75fa025f421f6c4d6ce67f99cd0ee73df0364"
+      },
+      {
+        "path": "src/media.mjs",
+        "bytes": 4626,
+        "sha256": "6ed28a8f488a93150cdb292cd686c49fc1e215e37654b8951771f908b3486af6"
+      },
+      {
+        "path": "src/model.mjs",
+        "bytes": 5075,
+        "sha256": "4fa79efb937f936a4159caa49c3479c4999b471f8500f55aaac32a49ce27836b"
+      },
+      {
+        "path": "src/zip.mjs",
+        "bytes": 2184,
+        "sha256": "e78e9f5b5017ef2e8670443d4f7a207fcc51b51b727ee9d96fac6bef7a798579"
+      },
+      {
+        "path": "tests/form.test.mjs",
+        "bytes": 5097,
+        "sha256": "4516f5b29178873a2d98ad49931ca2f203da132b002206e7525e390651c6140f"
+      },
+      {
+        "path": "tests/system.test.mjs",
+        "bytes": 6361,
+        "sha256": "72358871e023610f03881028f2d298e8bc71118d8ef81cb84640746698c49f28"
+      }
+    ]
+  },
+  "zip": {
+    "path": "PROJECTS/666-DISTRIBUTION-INTELLIGENCE-0.2.0-offline-freeze.zip",
+    "sha256": "46c36c3eca0c473d534a27c7d03215af560759d76eb23f266ad6bc2b6f89ee54",
+    "bytes": 75335,
+    "unzipTest": "PASS"
+  },
+  "liveProvider": false,
+  "windowsHost": "NOT_TESTED"
+}
