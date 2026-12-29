@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "releaseId": "EXAMPLE-001",
+  "title": "Example Release",
+  "artist": "Example Artist",
+  "label": "666SOUNDsDESIGn",
+  "genre": "Electronic",
+  "releaseDate": null,
+  "distributionMode": "MANUAL",
+  "paidExtras": [],
+  "rightsConfirmed": false,
+  "cover": "media/cover.jpg",
+  "tracks": [
+    {
+      "title": "Example Track",
+      "audio": "media/01-example.wav",
+      "explicit": false,
+      "instrumental": false,
+      "aiGenerated": true,
+      "songwriters": [],
+      "performers": [],
+      "producers": []
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+node_modules/
+work/
+state/
+*.repaired.json
+*.zip
+.env
+.env.*
+!.env.example
+*.pem
+*.key
