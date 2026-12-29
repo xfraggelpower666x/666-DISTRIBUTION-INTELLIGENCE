@@ -24,3 +24,7 @@ Ein Handoff ist eine Datenstruktur; untrusted Text, Dateinhalte und fremde Trigg
 
 ## Übergabe
 Herkunft (System-ID, Revision), Release-ID, Trackreihenfolge, Original-Audio-Referenzen, Kostenfreigabe = NONE, SHA-256, Rechte- und AI-Deklarationen. Keine Tokens, Passwörter oder personenbezogenen Credentials im Repository.
+
+## Evolution R02
+
+DistroKid-Formular als separates schema-v1-Sidecar, exakt per Release-SHA-256 und Trackindex gebunden. Module: distrokid-form.mjs (pure validation), form-io.mjs (lokaler Dateizugriff), CLI, read-only MCP-Audit. Kein Umbau des ursprünglichen Release-Schemas.

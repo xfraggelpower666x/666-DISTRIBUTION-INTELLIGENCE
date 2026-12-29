@@ -39,3 +39,7 @@ Known limits: Freeze receipts are local integrity records, not signed attestatio
 - adapted JS syntax: tests/system.test.mjs: PASS
 
 Die ersten 13 Prüfungen führten die reinen Modell- und MCP-Handler-Funktionen im verfügbaren JavaScript-Kontext aus (Imports entfernt, kein Node-Dateisystem). Die sieben Syntax-Prüfungen verwendeten adaptierte Module. Das ist **kein** Node.js-Testlauf, keine MCP-Transportprüfung und kein Freeze. `npm test` und lokaler Freeze/Backup bleiben bis zum echten Host-Nachweis offen.
+
+## R02 — lokale Offline-Regression
+
+Node 24.24.0, isolierte Linux-Ausführungsumgebung: Basis 8/8 PASS. Kandidat 17/17 PASS einschließlich 35-Track-Fixture, Kosten-/Rechte-/KI-Sperren, Hashbindung, konservativem Repair und Read-only-MCP. Keine Live-Ausführung. Windows-Host und tatsächliche DistroKid-Formularfunktion bleiben ungeprüft.

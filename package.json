@@ -1,13 +1,13 @@
 {
   "name": "666-distribution-intelligence",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "type": "module",
   "engines": {
     "node": ">=20"
   },
   "scripts": {
-    "test": "node --test tests/system.test.mjs",
+    "test": "node --test tests/system.test.mjs tests/form.test.mjs",
     "start": "node src/cli.mjs status",
     "mcp": "node src/mcp.mjs"
   },

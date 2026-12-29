@@ -8,3 +8,5 @@ state/
 !.env.example
 *.pem
 *.key
+
+*.form.json

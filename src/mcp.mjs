@@ -2,10 +2,13 @@
 // MCP stdio / JSON-RPC: reine lokale Datenwerkzeuge, keine Dateizugriffe oder Live-Provider.
 import readline from "node:readline";
 import {SYSTEM_ID,VERSION,auditModel,planRepair} from "./model.mjs";
+import {auditForm} from "./distrokid-form.mjs";
+const formSchema={type:"object",properties:{release:{type:"object"},form:{type:"object"},releaseSha256:{type:"string"}},required:["release","form","releaseSha256"],additionalProperties:false};
 const protocols=["2025-11-25","2025-06-18","2025-03-26","2024-11-05"];
 const manifestInput={type:"object",properties:{release:{type:"object"}},required:["release"],additionalProperties:false};
 const readonly={readOnlyHint:true,destructiveHint:false,idempotentHint:true,openWorldHint:false};
 export const toolList=[
+  {name:"distribution_form_audit",description:"Offline Formular-Metadaten gegen übergebenen Release-Hash prüfen; kein Medien- oder Livezugriff.",inputSchema:formSchema,annotations:readonly},
   {name:"distribution_status",description:"Lokalen Systemstatus anzeigen.",inputSchema:{type:"object",properties:{},additionalProperties:false},annotations:readonly},
   {name:"distribution_audit_metadata",description:"Release-Metadaten prüfen; keine Medien- oder Providerprüfung.",inputSchema:manifestInput,annotations:readonly},
   {name:"distribution_repair_plan",description:"Unverbindlichen Whitespace-Repair-Plan berechnen.",inputSchema:manifestInput,annotations:readonly}
@@ -26,6 +29,9 @@ export function handle(msg){
     if(params?.name==="distribution_status"){
       if(Object.keys(args).length)throw new Error("Keine Argumente erlaubt");
       result={systemId:SYSTEM_ID,version:VERSION,mode:"OFFLINE_MANUAL",liveProvider:false};
+    }else if(params?.name==="distribution_form_audit"){
+      if(!args||Object.keys(args).length!==3||!["release","form","releaseSha256"].every(k=>Object.hasOwn(args,k)))throw Error("Release, Formular und SHA-256 erforderlich");
+      result=auditForm(args.release,args.form,args.releaseSha256);
     }else if(["distribution_audit_metadata","distribution_repair_plan"].includes(params?.name)){
       if(!args||typeof args!=="object"||Object.keys(args).length!==1||!Object.hasOwn(args,"release")||!args.release||typeof args.release!=="object"||Array.isArray(args.release))throw new Error("Release-Objekt erforderlich");
       if(params.name==="distribution_audit_metadata")result=auditModel(args.release);

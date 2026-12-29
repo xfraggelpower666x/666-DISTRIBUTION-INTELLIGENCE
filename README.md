@@ -3,7 +3,7 @@
 
 Eigenständiges lokales Release- und System-Management für 666SOUNDsDESIGn.
 
-**Version 0.1.0-candidate — keine produktive Freigabe.** Node.js >= 20, keine npm-Abhängigkeiten, kein Cloud- oder DistroKid-Zugriff. Keine Zugangsdaten erforderlich. Das Original-README bleibt in seiner Bedeutung erhalten.
+**Version 0.2.0-candidate — offline getesteter Kandidat; keine produktive Providerfreigabe.** Node.js >= 20, keine npm-Abhängigkeiten, kein Cloud- oder DistroKid-Zugriff. Keine Zugangsdaten erforderlich. Das Original-README bleibt in seiner Bedeutung erhalten.
 
 ## Lokaler Einstieg (Windows PowerShell)
 
@@ -44,3 +44,14 @@ Die Beispiel-Release-Datei ist absichtlich nicht veröffentlichungsfähig. Erst 
 Die Online-Quellen zum DistroKid-Formular wurden ausschließlich für einen Vor-Audit betrachtet. Kein fremder Code wurde übernommen. Die tatsächlichen ZIP-Vorlagen blieben wegen fehlendem lokalen Zugriff ungeprüft.
 
 Siehe [Architektur](docs/ARCHITECTURE.md), [Abnahme](docs/ACCEPTANCE.md), [Evidenz](docs/EVIDENCE.md) und [Systemmanifest](SYSTEM.json).
+
+## DistroKid Formularintelligenz R02
+
+```powershell
+node src/cli.mjs form-init ./work/release.json ./work/release.form.json
+node src/cli.mjs form-audit ./work/release.json ./work/release.form.json
+node src/cli.mjs form-repair-plan ./work/release.form.json
+node src/cli.mjs form-repair-apply ./work/release.form.json <sha256>
+```
+
+Siehe [Formular-Evidenz R02](docs/DISTROKID_FORM_EVIDENCE_R02.md). Originale Release-Schema-v1-Dateien bleiben gültig. Manuelle Provider-Freigabe bleibt ausschließlich außerhalb des Systems.

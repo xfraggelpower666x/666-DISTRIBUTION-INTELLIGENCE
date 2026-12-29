@@ -6,7 +6,7 @@ const own = (o,k) => Object.prototype.hasOwnProperty.call(o,k);
 const rootKeys = ["schemaVersion","releaseId","title","artist","label","genre","releaseDate","distributionMode","paidExtras","rightsConfirmed","cover","tracks"];
 const trackKeys = ["title","audio","explicit","instrumental","aiGenerated","songwriters","performers","producers"];
 export const SYSTEM_ID = "666-DISTRIBUTION-INTELLIGENCE";
-export const VERSION = "0.1.0-candidate";
+export const VERSION = "0.2.0-candidate";
 
 export function safeRelative(p) {
   return typeof p === "string" && p.length > 0 && !p.includes("\\") && !p.includes(":") &&

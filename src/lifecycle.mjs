@@ -43,7 +43,7 @@ function listFiles(root,rel=""){
 }
 export function collectSystem(root=ROOT){
   const sys=JSON.parse(readLocal(root,"SYSTEM.json").toString("utf8"));
-  if(sys.systemId!==SYSTEM_ID||sys.version!==VERSION||sys.liveProvider!==false||sys.dependencies!=="NONE")error("Systemvertrag ungültig");
+  if(sys.systemId!==SYSTEM_ID||![VERSION,"0.1.0-candidate"].includes(sys.version)||sys.liveProvider!==false||sys.dependencies!=="NONE")error("Systemvertrag ungültig");
   if(!Array.isArray(sys.systemFiles)||new Set(sys.systemFiles).size!==sys.systemFiles.length||!sys.systemFiles.includes("SYSTEM.json"))error("Systeminventar ungültig");
   return sys.systemFiles.map(name=>({name,data:readLocal(root,name)})).sort((a,b)=>a.name<b.name?-1:a.name>b.name?1:0);
 }
@@ -64,7 +64,7 @@ export function createSnapshot(parent,id,entries,testEvidence){
 export function verifySnapshot(target){
   if(fs.lstatSync(target).isSymbolicLink())error("Snapshot-Symlink");
   const receipt=readLocal(target,receiptName),manifest=JSON.parse(receipt.toString("utf8"));
-  if(manifest.systemId!==SYSTEM_ID||manifest.version!==VERSION||manifest.status!=="LOCAL_TESTED_FREEZE"||manifest.test?.exitCode!==0||!Array.isArray(manifest.files))error("Ungültiger Freeze-Beleg");
+  if(manifest.systemId!==SYSTEM_ID||![VERSION,"0.1.0-candidate"].includes(manifest.version)||manifest.status!=="LOCAL_TESTED_FREEZE"||manifest.test?.exitCode!==0||!Array.isArray(manifest.files))error("Ungültiger Freeze-Beleg");
   validId(manifest.freezeId);
   const expected=[receiptName,...manifest.files.map(e=>"system/"+e.path)].sort();
   if(!sameRecords(listFiles(target),expected))error("Systeminventar stimmt nicht überein");
@@ -78,12 +78,12 @@ export function verifySnapshot(target){
 export function freezeSystem(root=ROOT){
   const before=collectSystem(root);
   // Nur die fest versionierte eigene Testsuite starten, niemals fremde ZIP-Builds.
-  const run=spawnSync(process.execPath,["--test","tests/system.test.mjs"],{cwd:root,encoding:"utf8",timeout:120000,maxBuffer:4*1024*1024});
+  const run=spawnSync(process.execPath,["--test","tests/system.test.mjs","tests/form.test.mjs"],{cwd:root,encoding:"utf8",timeout:120000,maxBuffer:4*1024*1024});
   if(run.error||run.status!==0)error("Regression fehlgeschlagen: "+(run.error?.message||run.stderr||run.stdout||String(run.status)));
   const after=collectSystem(root);
   if(!sameRecords(records(before),records(after)))error("Quellen während Regression verändert; Freeze gestoppt");
   const id="freeze-"+randomUUID();
-  return createSnapshot(dir(root,"state","freezes"),id,after,{exitCode:run.status,stdoutSha256:sha256(run.stdout||""),stderrSha256:sha256(run.stderr||""),command:"node --test tests/system.test.mjs"});
+  return createSnapshot(dir(root,"state","freezes"),id,after,{exitCode:run.status,stdoutSha256:sha256(run.stdout||""),stderrSha256:sha256(run.stderr||""),command:"node --test tests/system.test.mjs tests/form.test.mjs"});
 }
 function readFreeze(root,id){return verifySnapshot(existingDir(root,"state","freezes",validId(id)));}
 export function backupSystem(id,root=ROOT){

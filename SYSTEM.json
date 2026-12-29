@@ -1,7 +1,7 @@
 {
   "systemId": "666-DISTRIBUTION-INTELLIGENCE",
-  "version": "0.1.0-candidate",
-  "state": "CANDIDATE_RUNTIME_VERIFICATION_PENDING",
+  "version": "0.2.0-candidate",
+  "state": "CANDIDATE_OFFLINE_ONLY",
   "authority": "xfraggelpower666x/666-DISTRIBUTION-INTELLIGENCE",
   "branch": "666SOUNDsDESIGn",
   "liveProvider": false,
@@ -14,15 +14,19 @@
     "SYSTEM.json",
     "docs/ACCEPTANCE.md",
     "docs/ARCHITECTURE.md",
+    "docs/DISTROKID_FORM_EVIDENCE_R02.md",
     "docs/EVIDENCE.md",
     "examples/release.example.json",
     "package.json",
     "src/cli.mjs",
+    "src/distrokid-form.mjs",
+    "src/form-io.mjs",
     "src/lifecycle.mjs",
     "src/mcp.mjs",
     "src/media.mjs",
     "src/model.mjs",
     "src/zip.mjs",
+    "tests/form.test.mjs",
     "tests/system.test.mjs"
   ]
 }
